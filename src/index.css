@@ -1,0 +1,48 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+@layer base {
+  body {
+    @apply bg-[#0a0a16] text-[#eef0ff] antialiased overflow-x-hidden font-sans;
+  }
+  h1, h2, h3 {
+    @apply font-display;
+  }
+}
+
+@layer components {
+  .glass {
+    @apply border border-white/10 bg-white/5 backdrop-blur-xl;
+  }
+  .text-accent {
+    @apply bg-gradient-to-r from-yellow-300 via-cyan-300 to-fuchsia-400 bg-clip-text text-transparent;
+  }
+  .eyebrow {
+    @apply text-xs uppercase tracking-[0.35em] text-cyan-200/70;
+  }
+}
+
+.accent-line {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(103, 232, 249, 0.6), rgba(255, 210, 63, 0.6), transparent);
+}
+
+.holo-text {
+  background: linear-gradient(120deg, #fde047, #67e8f9, #f0abfc, #fde047);
+  background-size: 300% 300%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: holo 8s ease infinite;
+}
+
+@keyframes holo {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
